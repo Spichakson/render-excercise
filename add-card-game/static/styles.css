@@ -1,0 +1,181 @@
+/* All styles go here */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    background-color: aquamarine;
+    
+}
+
+
+main {
+    position: relative;
+    display: flex;
+    width: 1000px;
+    height: 650px;
+    border: 2px solid red; /* Colors just for the clearer view, can be removed later*/
+    background-image: url("background.jpeg");
+    overflow: hidden;
+}
+
+main p {
+    color: rgb(115, 72, 8);
+}
+
+/* Card game styles */
+
+.game_display {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    
+    
+    
+
+}
+
+.game_description {
+    background-color: rgb(215, 183, 159);
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    height: 550px;
+    width: 300px;
+
+    border-radius: 20px;
+
+}
+.game_description p {
+    width: 70%;
+    font-size: 2em;
+}
+
+.action_side {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    
+    height: 650px;
+    width: 650px;
+
+}
+
+.result_display {
+display: flex; 
+align-items: center; 
+justify-content: center;
+}
+
+.result_window {
+background-color: lightgreen;
+border-radius: 30px;
+height: 200px; 
+width: 400px; 
+display: flex;
+align-items: center; 
+justify-content: center;
+
+font-size: 40px;
+}
+
+
+
+
+.opponent_picture {
+    background-color: rgb(159, 81, 25);
+    height: 100px;
+    width: 100px;
+    margin-top: 30px;
+    justify-content: center;
+    object-fit: cover;
+
+    border-radius: 20px;
+    
+
+}
+
+#game_result_window {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    
+    width: 200px;
+    height: 50px;
+
+    font-size: 2rem;
+
+    border-radius: 20px;
+}
+
+
+
+
+.cards_display {
+    display: flex;
+    
+    gap: 100px;
+    
+    
+    
+}
+
+#card_1, #card_2 {
+    background-color: rgb(215, 183, 159);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    width: 200px;
+    border-radius: 20px;
+    margin: 0;
+
+    font-size: 5rem;
+    font-weight: bold;
+    
+   
+    
+
+}
+
+
+
+.card_selector {
+    display:flex;
+    
+    gap: 100px;
+
+    margin-top: 0px;
+}
+
+
+
+
+#selector_between, #selector_beyond {
+    display: flex;
+    background-color: rgb(215, 183, 159);
+    align-items: center;
+    justify-content: center;
+    
+    
+    height: 70px;
+    width: 200px;
+
+    margin: 0px;
+    font-weight: bold;
+    transition-duration: 0.4s;
+
+    border-radius: 20px;
+}
+
+
+#selector_between:hover, #selector_beyond:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
