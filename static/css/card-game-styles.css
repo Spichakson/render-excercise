@@ -17,7 +17,7 @@ main {
     width: 1000px;
     height: 650px;
     border: 2px solid red; /* Colors just for the clearer view, can be removed later*/
-    background-image: url("background.jpeg");
+    background-image: url("../image/background.jpeg");
     overflow: hidden;
 }
 
@@ -66,26 +66,23 @@ main p {
 
 }
 
-.result_display {
-display: flex; 
-align-items: center; 
-justify-content: center;
-}
 
-.result_window {
-background-color: lightgreen;
+#result_window {
+display: none;
+
 border-radius: 30px;
 height: 200px; 
 width: 400px; 
-display: flex;
+
 align-items: center; 
 justify-content: center;
 
+position: fixed;
+right: 450px;
+
+
 font-size: 40px;
 }
-
-
-
 
 .opponent_picture {
     background-color: rgb(159, 81, 25);
@@ -99,23 +96,6 @@ font-size: 40px;
     
 
 }
-
-#game_result_window {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0px;
-    
-    width: 200px;
-    height: 50px;
-
-    font-size: 2rem;
-
-    border-radius: 20px;
-}
-
-
-
 
 .cards_display {
     display: flex;
@@ -146,7 +126,7 @@ font-size: 40px;
 
 
 
-.card_selector {
+#card_selector {
     display:flex;
     
     gap: 100px;

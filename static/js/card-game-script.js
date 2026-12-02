@@ -1,14 +1,14 @@
 "use strict";
 
-const card1 = document.getElementById("card_1")
-const card2 = document.getElementById("card_2")
+const card1 = document.querySelector("#card_1")
+const card2 = document.querySelector("#card_2")
 const between_selector = document.getElementById("selector_between")
 const beyond_selector = document.getElementById("selector_beyond")
 
 const action_display = document.getElementById("action_side")
-const result_window = document.createElement("p")
+const result_window = document.getElementById("result_window")
 
-
+const card_selector = document.getElementById("card_selector")
 
 
 let win_check = true
@@ -37,6 +37,8 @@ function cardsRandom() {
 
   card1.textContent = String(number1);
   card2.textContent = String(number2);
+
+  console.log("New cards: ", number1, number2)
 }
 
 function getCardsValue() {
@@ -73,31 +75,35 @@ function playBeyond() {
     win_check = cards_value !== null && (win_value < cards_value.min || win_value > cards_value.max);
 
     console.log({win_value, win_check})
-    show_result()
+    show_result(win_value)
+}
+
+function cardsToResult() {
+    action_display.style = "visibility: hidden"
+    result_window.style = "display: flex"
+
+}
+
+function resultToCards() {
+    result_window.style = "display: none"
+    action_display.style = "visibility: visible"
+    
 }
 
 
 
 function show_result(number) {
     if (win_check === false) {
-    action_display.innerHTML = " "
-    action_display.append(result_window)
-    action_display.classList.add("result_display")
-    result_window.classList.add("result_window")
-    result_window.style = "background-color: red";
+    
+    cardsToResult()    
+    result_window.style.backgroundColor = "red"
     result_window.textContent = `${number}.YOU LOSE`
-
     } else if (win_check === true) {
-    action_display.innerHTML = " "
-    action_display.append(result_window)
-    action_display.classList.add("result_display")
-    result_window.classList.add("result_window")
+    cardsToResult()    
+    result_window.style.backgroundColor = "lightgreen"
     result_window.textContent = `${number}.YOU WIN`
-    
     }
-
-
-    
+ 
 }
 
 cardsRandom()
@@ -105,21 +111,28 @@ cardsRandom()
 between_selector.addEventListener("click", (evt) => {
     evt.preventDefault()
     playBetween()
+
     setTimeout(function () {
-        action_display = document.getElementById("action_side")
-        cardsRandom()
+    resultToCards()
+   
+    cardsRandom()
     }, 2500)
+    
+    
 
 })
 
 beyond_selector.addEventListener("click", (evt) => {
     evt.preventDefault()
     playBeyond()
+
     setTimeout(function () {
-        action_display = document.getElementById("action_side")
-        cardsRandom()
+    resultToCards()
+    
+    cardsRandom()
     }, 2500)
     
+
 })
 
 

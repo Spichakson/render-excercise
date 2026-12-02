@@ -3,25 +3,26 @@
     <head>
         <meta charset="UTF-8">
         <title>Card game</title>
-        <link rel="stylesheet" href="styles.css">
-        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="../css/card-game-styles.css">
+        <script src="../js/card-game-script.js" defer></script>
     </head>
     <body>
         <main>
             <div class="game_display">
                 <div class="game_description">
-                    <p>You got two cards. 
+                    <p>You got two cards of total amount of 25. 
                         Now choose whether the opponent has a number between those or from the outside. 
                         You can only win if you guess correctly.</p>
                 </div>
+                <p id="result_window">RESULT!</p>
                 <div id="action_side" class="action_side">
-                    <img src="opponent-test.jpg" class="opponent_picture"></img>
+                    <img src="../image/opponent-test.jpg" class="opponent_picture"></img>
                     
                     <div class="cards_display">
                         <p id="card_1">1</p>
                         <p id="card_2">2</p>
                     </div>
-                    <div class="card_selector">
+                    <div id="card_selector">
                         <p id="selector_between">BETWEEN</p>
                         <p id="selector_beyond">BEYOND</p>
                     </div>
